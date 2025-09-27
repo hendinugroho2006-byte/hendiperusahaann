@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PREHAT Suite — Aplikasi Perkantoran</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- jsPDF CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <h2>⚡ PREHAT Suite</h2>
+      <div class="muted">Aplikasi Perkantoran</div>
+    </div>
+    <nav>
+      <button class="btn-nav" data-target="dashboard">🏠 Dashboard</button>
+      <button class="btn-nav" data-target="profile">👤 Profil</button>
+      <button class="btn-nav" data-target="employees">👥 Karyawan</button>
+      <button class="btn-nav" data-target="departments">🏢 Departemen</button>
+      <button class="btn-nav" data-target="projects">📂 Proyek</button>
+      <button class="btn-nav" data-target="tasks">✅ Tugas</button>
+      <button class="btn-nav" data-target="finance">💰 Keuangan</button>
+      <button class="btn-nav" data-target="notes">📝 Catatan</button>
+      <button class="btn-nav" data-target="uploads">📂 Upload</button>
+      <button class="btn-nav" data-target="calendar">📅 Kalender</button>
+      <button class="btn-nav" data-target="reports">📊 Laporan</button>
+    </nav>
+    <div class="small">© PT PREHAT NUSANTARA</div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="active">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p class="muted">Ringkasan Data Perusahaan</p>
+      </div>
+      <div class="dashboard-cards">
+        <div class="card glow" id="cardEmployees">👥 Karyawan: <span>0</span></div>
+        <div class="card glow" id="cardDepartments">🏢 Departemen: <span>0</span></div>
+        <div class="card glow" id="cardProjects">📂 Proyek: <span>0</span></div>
+        <div class="card glow" id="cardTasks">✅ Tugas: <span>0</span></div>
+        <div class="card glow" id="cardFinance">💰 Saldo: Rp <span>0</span></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile">
+      <div class="page-header"><h1>Profil</h1></div>
+      <div class="card glow">
+        <p><b>Nama:</b> HENDI PREHAT NUGROHO</p>
+        <p><b>Email:</b> hendiprehat2506@gmail.com</p>
+      </div>
+    </section>
+
+    <!-- EMPLOYEES -->
+    <section id="employees">
+      <div class="page-header"><h1>Karyawan</h1></div>
+      <div class="card glow">
+        <form id="empForm">
+          <input type="text" id="empName" placeholder="Nama" required />
+          <input type="text" id="empPosition" placeholder="Jabatan" required />
+          <button type="submit" class="btn primary">Tambah</button>
+        </form>
+        <ul id="empList" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- DEPARTMENTS -->
+    <section id="departments">
+      <div class="page-header"><h1>Departemen</h1></div>
+      <div class="card glow">
+        <form id="deptForm">
+          <input type="text" id="deptName" placeholder="Nama Departemen" required />
+          <button type="submit" class="btn primary">Tambah</button>
+        </form>
+        <ul id="deptList" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="page-header"><h1>Proyek</h1></div>
+      <div class="card glow">
+        <form id="projForm">
+          <input type="text" id="projName" placeholder="Nama Proyek" required />
+          <button type="submit" class="btn primary">Tambah</button>
+        </form>
+        <ul id="projList" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section id="tasks">
+      <div class="page-header"><h1>Tugas</h1></div>
+      <div class="card glow">
+        <form id="taskForm">
+          <input type="text" id="taskName" placeholder="Nama Tugas" required />
+          <input type="text" id="taskFor" placeholder="Untuk siapa" required />
+          <button type="submit" class="btn primary">Tambah</button>
+        </form>
+        <ul id="taskList" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- FINANCE -->
+    <section id="finance">
+      <div class="page-header"><h1>Keuangan</h1></div>
+      <div class="card glow">
+        <form id="finForm">
+          <input type="number" id="finAmount" placeholder="Jumlah (Rp)" required />
+          <select id="finType">
+            <option value="income">Pemasukan</option>
+            <option value="expense">Pengeluaran</option>
+          </select>
+          <button type="submit" class="btn primary">Tambah</button>
+        </form>
+        <ul id="finList" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section id="notes">
+      <div class="page-header"><h1>Catatan Harian</h1></div>
+      <div class="card glow">
+        <form id="noteForm">
+          <input type="text" id="noteInput" placeholder="Tulis catatan..." required />
+          <button type="submit" class="btn primary">Tambah</button>
+        </form>
+        <ul id="notesList" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- UPLOAD -->
+    <section id="uploads">
+      <div class="page-header"><h1>Upload File</h1></div>
+      <div class="card glow">
+        <input type="file" id="fileInput" />
+        <button class="btn primary" id="btnUpload">Upload</button>
+        <ul id="fileList" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="calendar">
+      <div class="page-header"><h1>Kalender Kerja</h1></div>
+      <div class="card glow" id="calendarGrid">📅 Kalender sederhana di sini</div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports">
+      <div class="page-header"><h1>Laporan</h1></div>
+      <div class="card glow">
+        <button id="downloadReport" class="btn primary">📥 Download Laporan PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

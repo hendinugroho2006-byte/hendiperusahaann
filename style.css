@@ -1,0 +1,147 @@
+/* ====== BASE ====== */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0a0a0f;
+  color: #f0f0f0;
+  display: flex;
+}
+
+/* ====== SIDEBAR ====== */
+.sidebar {
+  width: 240px;
+  background: #111;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 2px 0 15px rgba(0, 255, 200, 0.4);
+}
+.sidebar .brand {
+  text-align: center;
+  color: #00ffc6;
+  text-shadow: 0 0 10px #00ffc6;
+}
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.btn-nav {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #1a1a24;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-nav:hover {
+  background: #00ffc6;
+  color: #111;
+  box-shadow: 0 0 12px #00ffc6;
+}
+
+/* ====== MAIN ====== */
+main {
+  flex: 1;
+  padding: 30px;
+}
+section {
+  display: none;
+}
+section.active {
+  display: block;
+}
+.page-header h1 {
+  color: #00ffc6;
+  text-shadow: 0 0 10px #00ffc6;
+}
+.page-header .muted {
+  color: #aaa;
+}
+
+/* ====== CARDS ====== */
+.card {
+  background: #1a1a24;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+.glow {
+  box-shadow: 0 0 15px rgba(0, 255, 200, 0.5);
+}
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 20px;
+}
+.dashboard-cards .card {
+  text-align: center;
+  font-size: 1.2em;
+}
+
+/* ====== FORM & LIST ====== */
+form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+input, select, textarea {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  flex: 1;
+}
+.btn.primary {
+  background: #00ffc6;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.btn.primary:hover {
+  background: #0ff;
+  box-shadow: 0 0 12px #00ffc6;
+}
+.list {
+  margin-top: 15px;
+  list-style: none;
+  padding: 0;
+}
+.list li {
+  padding: 8px 10px;
+  background: #222;
+  margin-bottom: 8px;
+  border-radius: 6px;
+}
+.btn-delete {
+  margin-left: 10px;
+  background: crimson;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.btn-delete:hover {
+  background: red;
+  box-shadow: 0 0 10px red;
+}
+.btn-delete {
+  margin-left: 10px;
+  background: crimson;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.btn-delete:hover {
+  background: red;
+  box-shadow: 0 0 10px red;
+}
